@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HK FX Ventures — Free Forex Course Application</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Scrolling ticker strip -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<header class="site-header">
+  <div class="brand">
+    <svg class="brand-mark" width="34" height="34" viewBox="0 0 34 34" fill="none">
+      <rect x="1" y="1" width="32" height="32" rx="8" stroke="#E8B44C" stroke-width="1.5"/>
+      <path d="M7 22 L13 15 L18 19 L27 8" stroke="#00D68F" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M21 8 H27 V14" stroke="#00D68F" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="brand-text">
+      <span class="brand-name">HK FX VENTURES</span>
+      <span class="brand-sub">Trading Education Desk</span>
+    </div>
+  </div>
+  <div class="header-badge">
+    <span class="dot"></span> Batch 01 Enrolling
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- LEFT: Course info panel -->
+  <section class="info-panel">
+    <p class="eyebrow">FREE COURSE — LIMITED SEATS</p>
+    <h1>Learn to Read the<br><span class="accent-text">Market</span>, Not Guess It.</h1>
+    <p class="lede">
+      HK FX Ventures is opening applications for its first batch of free forex
+      trading education. No fee, no catch — just a structured seat for
+      serious beginners who want to understand price action, risk, and
+      discipline from the ground up.
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span class="stat-label">Fee</span>
+        <span class="stat-value mono">RS. 0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Batch</span>
+        <span class="stat-value mono">#01</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Seats</span>
+        <span class="stat-value mono">40</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Duration</span>
+        <span class="stat-value mono">4 WKS</span>
+      </div>
+    </div>
+
+    <ul class="curriculum">
+      <li><span class="tag">01</span> Market structure &amp; terminology</li>
+      <li><span class="tag">02</span> Candlesticks &amp; chart reading</li>
+      <li><span class="tag">03</span> Risk management &amp; position sizing</li>
+      <li><span class="tag">04</span> Live market walkthroughs</li>
+    </ul>
+
+    <p class="fine-print">
+      Applications are reviewed manually. Selected candidates will be
+      contacted by phone within 48 hours of submission.
+    </p>
+  </section>
+
+  <!-- RIGHT: Application ticket / form -->
+  <section class="ticket-wrap">
+    <div class="ticket" id="ticket">
+
+      <div class="ticket-head">
+        <div>
+          <span class="ticket-label">APPLICATION TICKET</span>
+          <span class="ticket-id mono" id="ticketId">#HKFX-B01-000</span>
+        </div>
+        <span class="ticket-status mono" id="ticketStatus">DRAFT</span>
+      </div>
+
+      <div class="perforation" aria-hidden="true"></div>
+
+      <!-- FORM VIEW -->
+      <form id="applicationForm" class="ticket-form" novalidate>
+
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="e.g. Hamza Khan" required>
+          <span class="error" id="err-fullName"></span>
+        </div>
+
+        <div class="field">
+          <label for="fatherName">Father's Name</label>
+          <input type="text" id="fatherName" name="fatherName" placeholder="e.g. Khalid Mehmood" required>
+          <span class="error" id="err-fatherName"></span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="mobile">Mobile Number</label>
+            <input type="tel" id="mobile" name="mobile" placeholder="03XX-XXXXXXX" required>
+            <span class="error" id="err-mobile"></span>
+          </div>
+          <div class="field">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="16" max="70" placeholder="22" required>
+            <span class="error" id="err-age"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address <span class="optional">(optional)</span></label>
+          <input type="email" id="email" name="email" placeholder="you@example.com">
+          <span class="error" id="err-email"></span>
+        </div>
+
+        <div class="field">
+          <label for="address">Full Address</label>
+          <textarea id="address" name="address" rows="2" placeholder="House #, Street, City" required></textarea>
+          <span class="error" id="err-address"></span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" placeholder="e.g. Hazro" required>
+            <span class="error" id="err-city"></span>
+          </div>
+          <div class="field">
+            <label for="experience">Trading Experience</label>
+            <select id="experience" name="experience" required>
+              <option value="" disabled selected>Select level</option>
+              <option value="none">No experience</option>
+              <option value="lt6m">Less than 6 months</option>
+              <option value="6to12m">6 months – 1 year</option>
+              <option value="1yplus">1+ years</option>
+            </select>
+            <span class="error" id="err-experience"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="batchTime">Preferred Batch Timing</label>
+          <select id="batchTime" name="batchTime" required>
+            <option value="" disabled selected>Select timing</option>
+            <option value="morning">Morning (9AM – 12PM)</option>
+            <option value="evening">Evening (6PM – 9PM)</option>
+          </select>
+          <span class="error" id="err-batchTime"></span>
+        </div>
+
+        <div class="field">
+          <label for="source">How did you hear about us?</label>
+          <select id="source" name="source">
+            <option value="social">Social Media</option>
+            <option value="friend">Friend / Referral</option>
+            <option value="search">Google Search</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Why do you want to join? <span class="optional">(optional)</span></label>
+          <textarea id="message" name="message" rows="2" placeholder="A short note about your goal"></textarea>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="agree" name="agree" required>
+          <span>I confirm the details above are accurate and I agree to be contacted by HK FX Ventures.</span>
+        </label>
+        <span class="error" id="err-agree"></span>
+
+        <button type="submit" class="submit-btn">
+          Submit Application
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+
+      <!-- SUCCESS VIEW -->
+      <div class="ticket-success hidden" id="successView">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="22" stroke="#00D68F" stroke-width="2"/>
+          <path d="M14 24L21 31L34 17" stroke="#00D68F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Application Received</h3>
+        <p>Your seat request has been logged for <strong>Batch 01</strong>. Our team will call you within 48 hours.</p>
+
+        <div class="summary" id="summaryBox"></div>
+
+        <button class="submit-btn ghost" id="newAppBtn">Submit Another Application</button>
+      </div>
+
+    </div>
+
+    <p class="disclaimer">
+      HK FX Ventures does not charge any fee for this course. Trading forex
+      involves risk; nothing taught here is financial advice.
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span>© 2026 HK FX Ventures</span>
+  <span class="mono">Batch 01 · Applications open</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
