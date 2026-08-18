@@ -112,7 +112,7 @@ const batchLabels = {
   evening: "Evening (6PM – 9PM)",
 };
 
-form.addEventListener("submit", function (e) {
+form.addEventListener("submit", async function (e) {
   e.preventDefault();
   const data = new FormData(form);
 
@@ -135,26 +135,46 @@ form.addEventListener("submit", function (e) {
     submittedAt: new Date().toISOString(),
   };
 
-  saveApplication(entry);
+  const submitBtn = form.querySelector(".submit-btn");
+  const originalBtnText = submitBtn.innerHTML;
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = "Submitting...";
 
-  // Update ticket header
-  ticketIdEl.textContent = ticketId;
-  ticketStatusEl.textContent = "SUBMITTED";
-  ticketStatusEl.classList.add("done");
+  try {
+    // Send the application straight to hlfxventures@gmail.com via Formspree
+    const response = await fetch(form.action, {
+      method: "POST",
+      body: data,
+      headers: { Accept: "application/json" },
+    });
 
-  // Build summary
-  summaryBox.innerHTML = `
-    <div><span>Applicant</span><span>${escapeHtml(entry.fullName)}</span></div>
-    <div><span>Father's Name</span><span>${escapeHtml(entry.fatherName)}</span></div>
-    <div><span>Mobile</span><span>${escapeHtml(entry.mobile)}</span></div>
-    <div><span>City</span><span>${escapeHtml(entry.city)}</span></div>
-    <div><span>Experience</span><span>${experienceLabels[entry.experience] || "-"}</span></div>
-    <div><span>Batch Time</span><span>${batchLabels[entry.batchTime] || "-"}</span></div>
-    <div><span>Ticket ID</span><span>${entry.ticketId}</span></div>
-  `;
+    if (!response.ok) throw new Error("Submission failed");
 
-  form.classList.add("hidden");
-  successView.classList.remove("hidden");
+    saveApplication(entry);
+
+    // Update ticket header
+    ticketIdEl.textContent = ticketId;
+    ticketStatusEl.textContent = "SUBMITTED";
+    ticketStatusEl.classList.add("done");
+
+    // Build summary
+    summaryBox.innerHTML = `
+      <div><span>Applicant</span><span>${escapeHtml(entry.fullName)}</span></div>
+      <div><span>Father's Name</span><span>${escapeHtml(entry.fatherName)}</span></div>
+      <div><span>Mobile</span><span>${escapeHtml(entry.mobile)}</span></div>
+      <div><span>City</span><span>${escapeHtml(entry.city)}</span></div>
+      <div><span>Experience</span><span>${experienceLabels[entry.experience] || "-"}</span></div>
+      <div><span>Batch Time</span><span>${batchLabels[entry.batchTime] || "-"}</span></div>
+      <div><span>Ticket ID</span><span>${entry.ticketId}</span></div>
+    `;
+
+    form.classList.add("hidden");
+    successView.classList.remove("hidden");
+  } catch (err) {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = originalBtnText;
+    alert("Something went wrong sending your application. Please check your internet connection and try again.");
+  }
 });
 
 newAppBtn.addEventListener("click", function () {
